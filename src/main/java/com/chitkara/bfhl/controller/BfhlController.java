@@ -11,10 +11,9 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 /**
- * REST Controller exposing the /bfhl endpoint.
+ * REST Controller exposing the /bfhl and /health endpoints.
  */
 @RestController
-@RequestMapping("/bfhl")
 public class BfhlController {
 
     private final BfhlService bfhlService;
@@ -26,14 +25,24 @@ public class BfhlController {
     /**
      * POST /bfhl
      * Processes an array of mixed strings and returns categorised results.
-     *
-     * @param request the validated request body
-     * @return HTTP 200 with {@link BfhlResponse}
      */
-    @PostMapping
+    @PostMapping("/bfhl")
     public ResponseEntity<BfhlResponse> processBfhl(@Valid @RequestBody BfhlRequest request) {
         BfhlResponse response = bfhlService.process(request);
         return ResponseEntity.ok(response);
+    }
+
+    /**
+     * GET /health
+     * Returns a simple health check response.
+     */
+    @GetMapping("/health")
+    public ResponseEntity<Map<String, Object>> health() {
+        return ResponseEntity.ok(Map.of(
+                "status", "UP",
+                "is_success", true,
+                "user_id", "tanish_singh_28082005"
+        ));
     }
 
     /**
